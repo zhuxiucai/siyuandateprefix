@@ -88,7 +88,8 @@ YYYYMMDDHHmmss
 打包：
 
 ```bash
-zip -r package.zip plugin.json index.js index.css README.md README_zh_CN.md LICENSE icon.png preview.png
+./package.sh
+unzip -l package.zip
 ```
 
 ## 许可证
