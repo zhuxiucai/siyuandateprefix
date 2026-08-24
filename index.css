@@ -1,4 +1,98 @@
-.date-prefix-refresh-dialog { padding: 16px; }
-.date-prefix-refresh-dialog .b3-button { margin: 6px 8px 6px 0; }
-.date-prefix-refresh-result { margin-top: 12px; max-height: 260px; overflow: auto; font-size: 12px; line-height: 1.5; }
-.date-prefix-refresh-result code { white-space: pre-wrap; }
+.date-prefix-refresh-dialog {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.date-prefix-refresh-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-prefix-refresh-months {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-prefix-refresh-months .b3-text-field {
+  width: 72px;
+}
+
+.date-prefix-refresh-status {
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.date-prefix-refresh-warning {
+  margin-bottom: 8px;
+  color: var(--b3-theme-error);
+  font-weight: 600;
+}
+
+.date-prefix-refresh-reasons {
+  color: var(--b3-theme-on-surface-light);
+  font-size: 12px;
+}
+
+.date-prefix-refresh-index-status {
+  margin-top: 6px;
+  color: var(--b3-theme-on-surface-light);
+  font-size: 12px;
+}
+
+.date-prefix-refresh-preview {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.date-prefix-refresh-preview.fn__none,
+.date-prefix-refresh-confirm.fn__none {
+  display: none;
+}
+
+.date-prefix-refresh-list {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  resize: none;
+  box-sizing: border-box;
+  font-family: var(--b3-font-family-code);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.date-prefix-refresh-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.date-prefix-refresh-confirm label {
+  flex: 0 1 auto;
+}
+
+.date-prefix-refresh-confirm .b3-text-field {
+  width: 100px;
+}
+
+.date-prefix-refresh-execute {
+  background: var(--b3-theme-error);
+  color: var(--b3-theme-on-error);
+}
+
+.date-prefix-refresh-status code {
+  display: block;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

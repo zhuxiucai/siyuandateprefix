@@ -2,17 +2,21 @@
   "name": "siyuandateprefix",
   "author": "zhuxiucai",
   "url": "https://github.com/zhuxiucai/siyuandateprefix",
-  "version": "0.1.1",
+  "version": "0.2.2",
   "minAppVersion": "3.0.0",
-  "backends": ["all"],
-  "frontends": ["all"],
+  "backends": [
+    "all"
+  ],
+  "frontends": [
+    "all"
+  ],
   "displayName": {
     "default": "Date Prefix Refresh",
     "zh_CN": "日期前缀刷新"
   },
   "description": {
-    "default": "Refresh document title YYMMDD prefixes from SiYuan's internal updated field, while always skipping directory/container documents.",
-    "zh_CN": "根据思源内部 updated 字段刷新文档标题 YYMMDD 前缀，并永远跳过目录型文档。"
+    "default": "Refresh date prefixes from content edits, with preview and confirmation.",
+    "zh_CN": "按正文更新时间刷新日期前缀，预览确认后改名。"
   },
   "readme": {
     "default": "README.md",
@@ -23,8 +27,10 @@
     "prefix",
     "rename",
     "updated",
+    "preview",
     "日期",
     "前缀",
-    "重命名"
+    "重命名",
+    "预览"
   ]
 }
