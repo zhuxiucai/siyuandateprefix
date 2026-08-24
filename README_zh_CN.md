@@ -7,3 +7,5 @@
 - 自动跳过目录型文档、日期型日记和未命名文档
 
 启用插件后，点击顶栏日期图标即可。
+
+作者：[zhuxiucai](https://github.com/zhuxiucai)

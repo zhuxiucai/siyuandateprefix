@@ -7,3 +7,5 @@ Updates SiYuan document titles to `YYMMDD-title` from the latest content edit.
 - Skip container documents, date-only journals, and untitled documents
 
 Enable the plugin and click the date icon in the top bar.
+
+Author: [zhuxiucai](https://github.com/zhuxiucai)
