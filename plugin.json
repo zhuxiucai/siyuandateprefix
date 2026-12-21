@@ -2,7 +2,7 @@
   "name": "siyuandateprefix",
   "author": "zhuxiucai",
   "url": "https://github.com/zhuxiucai/siyuandateprefix",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"

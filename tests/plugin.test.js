@@ -203,6 +203,13 @@ test("tree counts leaf documents and expands to the active editor's containing d
   assert.match(html, /data-node="abc" checked disabled/);
   assert.match(html, /当前/);
 
+  // When a descendant directory is checked, every unchecked ancestor renders indeterminate (dash).
+  const partialHtml = renderTree(roots, new Set(), resolve(config({ directories: [oldDir] }), workspace.docsById));
+  assert.match(partialHtml, /data-node="b"[^>]*data-indeterminate="true" aria-checked="mixed"/);
+  assert.doesNotMatch(partialHtml, /data-node="a"[^>]*data-indeterminate/);
+  const partialExpandedHtml = renderTree(roots, new Set(["b"]), resolve(config({ directories: [oldDir] }), workspace.docsById));
+  assert.match(partialExpandedHtml, /data-node="home"[^>]*data-indeterminate="true" aria-checked="mixed"/);
+
   // When the active editor itself is a container directory, mark that directory itself.
   const dirTree = buildScopeTree(workspace, "abc");
   assert.equal(dirTree.roots[2].children[0].current, undefined);
@@ -297,6 +304,12 @@ test("settings load live scope; changing mode persists and returning performs th
   await panel.click({ action: "back" });
   assert.match(queries[1], /source_updated/);
   assert.match(panel.root.innerHTML, /尚未选择刷新范围/);
+
+  // Reopening scope with a saved subdirectory rule auto-expands its ancestor chain and marks ancestors indeterminate.
+  const p2 = plugin({ directories: [oldDir] });
+  await p2.openSetting();
+  assert.equal(p2.panel.expanded.has("b"), true);
+  assert.match(p2.panel.root.innerHTML, /data-node="b"[^>]*data-indeterminate="true"/);
 });
 
 test("top bar and command auto-scan; temporary choices reset and permanent rules survive reopening", async (t) => {

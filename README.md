@@ -1,4 +1,4 @@
-# Date Prefix Refresh · v0.3.0
+# Date Prefix Refresh
 
 Refresh SiYuan titles in the form `YYMMDD-title`. The date comes from the last edit to a content block, or the document creation time if there are no such edits. A title change alone does not advance the date.
 

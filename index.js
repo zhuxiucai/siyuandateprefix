@@ -520,8 +520,12 @@ function scopeHeader(mode) {
 
 function renderTree(roots, expanded, resolved) {
   const checkedIds = new Set(resolved.directoryRules.map((rule) => rule.docId));
+  function hasSelectedDescendant(node) {
+    return node.children.some((child) => checkedIds.has(child.id) || hasSelectedDescendant(child));
+  }
   function renderNode(node, depth, inherited) {
     const checked = inherited || (node.docId ? checkedIds.has(node.id) : resolved.notebookSet.has(node.box));
+    const partial = !checked && hasSelectedDescendant(node);
     const open = expanded.has(node.id);
     const id = escapeHtml(node.id);
     const toggle = node.children.length ? button("expand", icon(open ? "M3 6l5 5 5-5" : "M6 3l5 5-5 5"),
@@ -529,7 +533,7 @@ function renderTree(roots, expanded, resolved) {
     const children = open ? node.children.map((child) => renderNode(child, depth + 1, checked)).join("") : "";
     return `<div class="dpr-row" style="--dpr-depth:${depth}">
       <span class="dpr-chevron">${toggle}</span>
-      <label><input type="checkbox" data-node="${id}" ${checked ? "checked" : ""} ${inherited ? "disabled" : ""}>
+      <label><input type="checkbox" data-node="${id}" ${checked ? "checked" : ""} ${inherited ? "disabled" : ""} ${partial ? 'data-indeterminate="true" aria-checked="mixed"' : ""}>
         <span class="dpr-truncate" title="${escapeHtml(node.label)}">${escapeHtml(node.label)}</span>
         ${node.current ? '<span class="dpr-badge">当前</span>' : ""}
       </label>
@@ -756,6 +760,19 @@ class RefreshPanel {
       const tree = buildScopeTree(workspace, getCurrentDocumentId(workspace.docsById));
       this.roots = tree.roots;
       this.expanded = tree.expanded;
+      const resolved = resolveScopeConfig(this.config, workspace.docsById, workspace.openBoxes);
+      const checkedDirs = new Set(resolved.directoryRules.map((rule) => rule.docId));
+      const expandSelectedAncestors = (node) => {
+        let hit = checkedDirs.has(node.id);
+        for (const child of node.children) {
+          if (expandSelectedAncestors(child)) {
+            this.expanded.add(node.id);
+            hit = true;
+          }
+        }
+        return hit;
+      };
+      for (const root of this.roots) expandSelectedAncestors(root);
     } catch (error) {
       this.scopeError = `加载刷新范围失败：${error.message}`;
     } finally {
@@ -920,6 +937,9 @@ class RefreshPanel {
         ? `<span class="dpr-truncate">${scopeSummary(config)}</span>${button("clear", "清空规则", ruleCount(config) ? "" : "disabled")}`
         : mainFooter(this.preview?.changes.length || 0, this.selected.size, this.confirming)}</footer>`;
     this.root.querySelector(".dpr-body").scrollTop = scroll;
+    for (const box of this.root.querySelectorAll('input[data-indeterminate="true"]')) {
+      box.indeterminate = true;
+    }
     if (this.busy) {
       for (const control of this.root.querySelectorAll("button, input")) control.disabled = true;
     } else {
