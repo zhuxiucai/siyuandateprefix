@@ -2,7 +2,7 @@
   "name": "siyuandateprefix",
   "author": "zhuxiucai",
   "url": "https://github.com/zhuxiucai/siyuandateprefix",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"
@@ -15,8 +15,8 @@
     "zh_CN": "日期前缀刷新"
   },
   "description": {
-    "default": "Refresh date prefixes from content edits, with preview and confirmation.",
-    "zh_CN": "按正文更新时间刷新日期前缀，预览确认后改名。"
+    "default": "Refresh date prefixes from content edits, with persistent notebook/directory scope rules and preview confirmation.",
+    "zh_CN": "按正文更新时间刷新日期前缀，支持持久化笔记本与目录范围过滤及预览确认。"
   },
   "readme": {
     "default": "README.md",
